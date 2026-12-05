@@ -48,7 +48,7 @@ jobs:
         with:
           ref: ${{ inputs.tag || needs.release-please.outputs.tag }}
       - name: Tag matches manifest version
-        run: test "v$(.toolkit/version)" = "${{ inputs.tag || needs.release-please.outputs.tag }}"
+        run: test "v$(scripts/version)" = "${{ inputs.tag || needs.release-please.outputs.tag }}"
       - name: Install Rust targets
         run: |
           rustup toolchain install
@@ -86,7 +86,7 @@ jobs:
         with:
           ref: ${{ env.TAG }}
       - name: Tag matches manifest version
-        run: test "v$(.toolkit/version)" = "$TAG"
+        run: test "v$(scripts/version)" = "$TAG"
       - name: Install Linux system deps
         run: |
           sudo apt-get update
