@@ -2,7 +2,7 @@
 
 Notes on why noted is built the way it is. Record what was measured or
 debugged, and the mistake each decision guards against. The shared rules
-(git, commits, releases, local-only demos) are in jb-toolkit's `RULES.md` and
+(git, commits, releases, local-only demos) are the owner's global standards and
 are not repeated here; anything below that departs from them says why.
 
 Read `PRODUCT.md` first.
@@ -72,8 +72,8 @@ Read `PRODUCT.md` first.
   them. `icon.png` and `icon.icns` keep 824, which is what macOS expects.
   `scripts/icons` does the scaling from the one source SVG.
 - 2026-11-12: the Linux tray n is scaled to 0.925 of its first size, 24.5%
-  ink, so it weighs the same as the owner's other tray icons (jb-toolkit
-  R10: 22%, up to 25% for a compact mark). At 28.7% it looked oversized
+  ink, so it weighs the same as the owner's other tray icons (the App icons
+  standard: 22%, up to 25% for a compact mark). At 28.7% it looked oversized
   in the tray and at 22% a little small, both checked by eye. The macOS
   template image uses the same size; it was rendered on Linux and has not
   been looked at in a Mac menu bar.
@@ -86,21 +86,23 @@ Read `PRODUCT.md` first.
 
 ## Project rules
 
-- Releases use release-please, not `jb bump` / `jb tag` (exception to R4.3):
+- Releases use release-please, not a hand-made bump and tag (an exception to the Releases standard):
   it already bumps `Cargo.toml`, `Cargo.lock` and `package.json` together,
   writes `CHANGELOG.md` and tags on merge. `release.yml` still refuses a tag
-  that disagrees with `.toolkit/version`.
-- Pull requests are rebase-merged (R3.5), one commit each, so the commit
+  that disagrees with `scripts/version`.
+- Pull requests are rebase-merged, one commit each, so the commit
   release-please reads matches the PR title CI validates. GitHub refuses
   squash merges here since 2026-11-10.
 - Release PRs (opened by release-please) get no CI run, because GitHub does
   not trigger workflows for PRs the Actions token opens: close and reopen the
   PR to run CI, never `--admin`. Merge with `gh pr merge --rebase`: the old
-  squash merges wrote `Co-authored-by:` trailers into the commit (R3.4). Two
+  squash merges wrote `Co-authored-by:` trailers into the commit. Two
   such trailers already sit in `main`'s history (alpha.1, alpha.2 release
-  commits) and are left there, since rewriting tagged history costs more;
-  `jb check` reports them.
+  commits) and are left there, since rewriting tagged history costs more.
 - To rebuild one platform for an existing release, run the Release workflow
   by hand with the tag and platform.
 
-Every agent follows the shared rules in `.toolkit/RULES.md` (managed by jb-toolkit); deliberate exceptions are in `.jb-exceptions`.
+## Exceptions to the global standards
+
+- No agent attribution: two co-authored-by trailers in the alpha.1 and alpha.2 release commits stay, since rewriting tagged history costs more.
+- Releases: release-please bumps the manifests, writes CHANGELOG.md and tags on merge instead of a hand-made bump and tag.
