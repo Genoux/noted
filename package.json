@@ -27,7 +27,7 @@
     "@biomejs/biome": "2.6.6",
     "@tauri-apps/cli": "^2",
     "typescript": "~7.0.2",
-    "vite": "^8.0.16",
+    "vite": "^8.3.7",
     "vitest": "^5.1.0"
   },
   "packageManager": "pnpm@10.12.4",
